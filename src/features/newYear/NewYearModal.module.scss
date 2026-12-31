@@ -65,8 +65,8 @@ $gold: #F2D394;
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
-  // The top padding leaves room for the language picker
-  padding: 76px var(--panel-pad) 24px;
+  // Equal top and bottom, so the text sits in the middle; the top also clears the language picker
+  padding: 64px var(--panel-pad);
   overflow: hidden auto;
   scrollbar-width: thin;
   scrollbar-color: rgba($color-white, 0.4) transparent;
@@ -233,6 +233,8 @@ $gold: #F2D394;
 
 .thanks {
   position: relative;
+  // With the auto margin above the text, centres the two together
+  margin-bottom: auto;
   min-height: 56px;
   padding: 0 40px;
   background: $gold;
@@ -261,6 +263,7 @@ $gold: #F2D394;
   }
 
   @include phone-landscape {
+    margin-bottom: 0;
     min-height: 40px;
   }
 }
