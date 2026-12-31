@@ -1,0 +1,81 @@
+@use "../../styles/variables" as *;
+@use "./layout" as *;
+
+// Photos run to the edges of the modal: no frame, gap or rounding of their own
+.root {
+  height: 100%;
+  min-height: 0;
+
+  // Takes whatever height the text leaves
+  @include stacked {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 120px;
+  }
+
+  background: $color-secondary;
+}
+
+.viewport,
+.container {
+  height: 100%;
+
+  @include stacked {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.slide {
+  height: 100%;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  object-fit: cover;
+}
+
+.controls {
+  padding: 0;
+}
+
+// Tabs lying on the photo, flush with its left and right edges
+.control {
+  width: 52px;
+  height: 80px;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  background: rgba($color-primary, 0.72);
+  color: $color-white;
+  transition: background-color 0.16s ease-out;
+
+  &:hover {
+    background: $color-primary;
+  }
+
+  &:active {
+    transform: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-white;
+    outline-offset: -4px;
+  }
+
+  @include stacked {
+    width: 44px;
+    height: 64px;
+  }
+
+  // The photo is narrow here: slimmer tabs stay off the faces
+  @include phone-landscape {
+    width: 32px;
+    height: 64px;
+  }
+}

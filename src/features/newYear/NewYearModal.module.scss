@@ -1,0 +1,319 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+@use "./layout" as *;
+
+// The festive accent, used only in this feature
+$gold: #F2D394;
+
+.inner {
+  @include phone {
+    padding: 0;
+  }
+}
+
+.content {
+  background: $color-primary;
+  color: $color-white;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($color-white, 0.4) transparent;
+
+  @include stacked {
+    max-width: min(560px, 100%);
+  }
+
+  @include phone {
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+.body {
+  position: relative;
+  --photo-width: 44%;
+  --panel-pad: 48px;
+  --picker-top: 28px;
+  display: grid;
+  grid-template-columns: var(--photo-width) 1fr;
+  // A definite row height lets the photo fill it; longer text scrolls inside the panel
+  grid-template-rows: min(720px, 90dvh);
+
+  @include respond(lg) {
+    --photo-width: 48%;
+    --panel-pad: 32px;
+    --picker-top: 24px;
+  }
+
+  // Laptops with little height
+  @media (max-height: 800px) {
+    --panel-pad: 40px;
+    --picker-top: 20px;
+  }
+
+  @include stacked {
+    display: flex;
+    flex-direction: column;
+    height: min(90dvh, 960px);
+  }
+
+  @include phone {
+    height: 100dvh;
+  }
+
+  @include phone-landscape {
+    --photo-width: 34%;
+    grid-template-rows: 100dvh;
+  }
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  // The top padding leaves room for the language picker
+  padding: 92px var(--panel-pad) 40px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($color-white, 0.4) transparent;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  @include respond(lg) {
+    gap: 20px;
+    padding: 80px var(--panel-pad) 24px;
+  }
+
+  // Laptops with little height: fit more of the text before it has to scroll
+  @media (max-height: 800px) {
+    gap: 20px;
+    padding: 76px var(--panel-pad) 24px;
+  }
+
+  @include stacked {
+    flex: none;
+    gap: 24px;
+    padding: 24px 24px 28px;
+    overflow: hidden;
+  }
+
+  @include phone {
+    gap: clamp(10px, 2dvh, 20px);
+    padding: clamp(12px, 2.4dvh, 24px) 20px;
+  }
+}
+
+.fireworks {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 400px;
+  color: $gold;
+  opacity: 0.85;
+  pointer-events: none;
+
+  @include respond(lg) {
+    width: 230px;
+  }
+
+  // Behind the title here, so it steps back
+  @include stacked {
+    opacity: 0.4;
+  }
+
+  @include respond(sm) {
+    width: 170px;
+  }
+}
+
+// The site's picker, inverted for the navy panel
+.languages {
+  position: absolute;
+  top: var(--picker-top);
+  left: calc(var(--photo-width) + var(--panel-pad));
+  border-color: rgba($color-white, 0.6);
+
+  // In the top corner of the photo, level with the close button and clear of the faces
+  @include stacked {
+    top: 0;
+    left: 0;
+    background: $color-primary;
+    border: none;
+  }
+
+  @include phone-landscape {
+    top: 0;
+    left: 0;
+    background: $color-primary;
+    border: none;
+  }
+
+  button {
+    color: $color-white;
+
+    &:hover {
+      background: rgba($color-white, 0.12);
+    }
+
+    &:focus-visible {
+      outline-color: $color-white;
+    }
+
+    &[aria-pressed="true"] {
+      background: $color-white;
+      color: $color-primary;
+    }
+  }
+}
+
+.text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: auto;
+  font-size: 18px;
+  line-height: 1.55;
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (max-height: 800px) {
+    gap: 12px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  // Scales with the screen height so the whole greeting fits
+  @include phone {
+    gap: clamp(6px, 1.4dvh, 14px);
+    font-size: clamp(14px, 2.4dvh, 18px);
+    line-height: 1.4;
+  }
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: $color-white;
+  text-wrap: balance;
+
+  @media (max-height: 800px) {
+    font-size: clamp(34px, 3.6vw, 44px);
+  }
+
+  @include phone {
+    margin-bottom: 0;
+    font-size: clamp(26px, 8.4vw, 36px);
+  }
+
+  @include phone-landscape {
+    font-size: 26px;
+  }
+}
+
+.greeting {
+  font-size: 22px;
+  line-height: 1.4;
+  color: $gold;
+
+  @include phone {
+    font-size: 1.12em;
+    line-height: 1.3;
+  }
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+
+  // Both names on one line
+  @include phone {
+    flex-flow: row wrap;
+    column-gap: 20px;
+
+    > :first-child {
+      width: 100%;
+    }
+  }
+}
+
+.name {
+  font-weight: 600;
+}
+
+.thanks {
+  position: relative;
+  min-height: 56px;
+  padding: 0 40px;
+  background: $gold;
+  border-radius: 4px;
+  color: $color-primary;
+  font-size: 20px;
+  font-weight: 600;
+  transition: background-color 0.16s ease-out;
+
+  &:hover {
+    background: $color-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-white;
+    outline-offset: 3px;
+  }
+
+  @include stacked {
+    width: 100%;
+  }
+
+  @include phone {
+    min-height: 48px;
+    font-size: 18px;
+  }
+
+  @include phone-landscape {
+    min-height: 40px;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  color: $color-white;
+
+  &:hover {
+    background: rgba($color-white, 0.16);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-white;
+    outline-offset: -2px;
+  }
+
+  // Lies on the photo here, so it keeps a solid backing
+  @include stacked {
+    top: 0;
+    right: 0;
+    border-radius: 0;
+    background: $color-primary;
+
+    &:hover {
+      background: $color-primary;
+    }
+  }
+}
