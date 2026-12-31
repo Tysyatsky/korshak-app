@@ -1,0 +1,19 @@
+// Photo above the text: upright phones and tablets, where a side column would crop the group photos
+@mixin stacked {
+  @media (max-width: 1024px) and (orientation: portrait) {
+    @content;
+  }
+}
+
+// Phones: the greeting takes the whole screen, so everything is visible without scrolling
+@mixin phone {
+  @media (max-width: 600px) and (orientation: portrait), (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+    @content;
+  }
+}
+
+@mixin phone-landscape {
+  @media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+    @content;
+  }
+}
