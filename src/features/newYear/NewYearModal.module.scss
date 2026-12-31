@@ -64,9 +64,9 @@ $gold: #F2D394;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
-  // Equal top and bottom, so the text sits in the middle; the top also clears the language picker
-  padding: 64px var(--panel-pad);
+  gap: 24px;
+  // The top padding leaves room for the language picker
+  padding: 80px var(--panel-pad) 36px;
   overflow: hidden auto;
   scrollbar-width: thin;
   scrollbar-color: rgba($color-white, 0.4) transparent;
@@ -155,10 +155,12 @@ $gold: #F2D394;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: auto;
-  font-size: 17px;
-  line-height: 1.45;
+  // Fills the panel from the picker to the button, with the spare height shared between paragraphs
+  flex: 1 0 auto;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: clamp(16px, min(2.6vh, 1.7vw), 19px);
+  line-height: 1.5;
 
   p {
     text-wrap: pretty;
@@ -168,6 +170,11 @@ $gold: #F2D394;
     gap: 16px;
     font-size: 18px;
     line-height: 1.55;
+  }
+
+  @include phone-landscape {
+    flex: none;
+    margin-top: auto;
   }
 
   // Scales with the screen height so the whole greeting fits
@@ -202,9 +209,14 @@ $gold: #F2D394;
 }
 
 .greeting {
-  font-size: 22px;
-  line-height: 1.4;
+  font-size: 1.2em;
+  line-height: 1.35;
   color: $gold;
+
+  @include stacked {
+    font-size: 22px;
+    line-height: 1.4;
+  }
 
   @include phone {
     font-size: 1.12em;
@@ -233,8 +245,6 @@ $gold: #F2D394;
 
 .thanks {
   position: relative;
-  // With the auto margin above the text, centres the two together
-  margin-bottom: auto;
   min-height: 56px;
   padding: 0 40px;
   background: $gold;
@@ -263,7 +273,6 @@ $gold: #F2D394;
   }
 
   @include phone-landscape {
-    margin-bottom: 0;
     min-height: 40px;
   }
 }
