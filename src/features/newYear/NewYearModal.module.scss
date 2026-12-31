@@ -32,23 +32,15 @@ $gold: #F2D394;
 .body {
   position: relative;
   --photo-width: 44%;
-  --panel-pad: 48px;
-  --picker-top: 28px;
+  --panel-pad: 40px;
+  --picker-top: 20px;
   display: grid;
   grid-template-columns: var(--photo-width) 1fr;
   // A definite row height lets the photo fill it; longer text scrolls inside the panel
-  grid-template-rows: min(720px, 90dvh);
+  grid-template-rows: min(656px, 90dvh);
 
   @include respond(lg) {
     --photo-width: 48%;
-    --panel-pad: 32px;
-    --picker-top: 24px;
-  }
-
-  // Laptops with little height
-  @media (max-height: 800px) {
-    --panel-pad: 40px;
-    --picker-top: 20px;
   }
 
   @include stacked {
@@ -72,26 +64,15 @@ $gold: #F2D394;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
+  gap: 20px;
   // The top padding leaves room for the language picker
-  padding: 92px var(--panel-pad) 40px;
+  padding: 76px var(--panel-pad) 24px;
   overflow: hidden auto;
   scrollbar-width: thin;
   scrollbar-color: rgba($color-white, 0.4) transparent;
 
   > * {
     flex-shrink: 0;
-  }
-
-  @include respond(lg) {
-    gap: 20px;
-    padding: 80px var(--panel-pad) 24px;
-  }
-
-  // Laptops with little height: fit more of the text before it has to scroll
-  @media (max-height: 800px) {
-    gap: 20px;
-    padding: 76px var(--panel-pad) 24px;
   }
 
   @include stacked {
@@ -174,19 +155,19 @@ $gold: #F2D394;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   margin-top: auto;
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.45;
 
   p {
     text-wrap: pretty;
   }
 
-  @media (max-height: 800px) {
-    gap: 12px;
-    font-size: 17px;
-    line-height: 1.45;
+  @include stacked {
+    gap: 16px;
+    font-size: 18px;
+    line-height: 1.55;
   }
 
   // Scales with the screen height so the whole greeting fits
@@ -199,15 +180,15 @@ $gold: #F2D394;
 
 .title {
   margin-bottom: 8px;
-  font-size: clamp(36px, 4.4vw, 56px);
+  font-size: clamp(34px, 3.6vw, 44px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: $color-white;
   text-wrap: balance;
 
-  @media (max-height: 800px) {
-    font-size: clamp(34px, 3.6vw, 44px);
+  @include stacked {
+    font-size: clamp(36px, 4.4vw, 45px);
   }
 
   @include phone {
