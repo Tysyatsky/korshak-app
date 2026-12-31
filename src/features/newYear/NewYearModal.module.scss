@@ -183,11 +183,11 @@ $gold: #F2D394;
     text-wrap: pretty;
   }
 
-  @media (max-height: 800px) {
+  
     gap: 12px;
     font-size: 17px;
     line-height: 1.45;
-  }
+  
 
   // Scales with the screen height so the whole greeting fits
   @include phone {
