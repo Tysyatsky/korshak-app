@@ -2,6 +2,13 @@
 @use "../../styles/mixins" as *;
 @use "./layout" as *;
 
+// Most laptops: the large-screen layout scaled to the window height, title still on two lines
+@mixin laptop {
+  @media (min-height: 621px) and (max-height: 800px) and (orientation: landscape) {
+    @content;
+  }
+}
+
 // The festive accent, used only in this feature
 $gold: #F2D394;
 
@@ -92,6 +99,11 @@ $gold: #F2D394;
   @media (max-height: 800px) {
     gap: 20px;
     padding: 76px var(--panel-pad) 24px;
+  }
+
+  @include laptop {
+    gap: 3.2vh;
+    padding-bottom: 4.4vh;
   }
 
   @include stacked {
@@ -189,6 +201,15 @@ $gold: #F2D394;
     line-height: 1.45;
   }
 
+  // Fills the panel, with the spare height shared between paragraphs
+  @include laptop {
+    flex: 1 0 auto;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: clamp(16px, min(2.4vh, 1.65vw), 18px);
+    line-height: 1.5;
+  }
+
   // Scales with the screen height so the whole greeting fits
   @include phone {
     gap: clamp(6px, 1.4dvh, 14px);
@@ -210,6 +231,12 @@ $gold: #F2D394;
     font-size: clamp(34px, 3.6vw, 44px);
   }
 
+  @include laptop {
+    max-width: 7.6em;
+    margin-bottom: 0;
+    font-size: min(6.8vh, 4.4vw);
+  }
+
   @include phone {
     margin-bottom: 0;
     font-size: clamp(26px, 8.4vw, 36px);
@@ -224,6 +251,10 @@ $gold: #F2D394;
   font-size: 22px;
   line-height: 1.4;
   color: $gold;
+
+  @include laptop {
+    font-size: 1.2em;
+  }
 
   @include phone {
     font-size: 1.12em;
